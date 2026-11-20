@@ -1,0 +1,13 @@
+[Unit]
+Description=Headset Jack Auto-Detection Daemon
+After=pipewire.service wireplumber.service
+
+[Service]
+Type=simple
+ExecStart=/home/gotoro/.config/i3/scripts/headset_daemon.py
+Restart=always
+RestartSec=3
+Environment=DISPLAY=:0
+
+[Install]
+WantedBy=default.target

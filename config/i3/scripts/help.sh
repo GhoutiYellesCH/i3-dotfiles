@@ -68,6 +68,8 @@ yad --width=$dynamic_width --height=$dynamic_height \
 "F9" "Volume" "(Volume Mute  )" \
 "F10" "Volume" "(Volume Decrease  )" \
 "F11" "Volume" "(Volume Increase  )" \
+"FN + F4 / F4" "Microphone" "(Mute / Unmute 󰍬 )" \
+" + F4" "Headset" "(Select Mode 󰋋 )" \
 "" "" "" \
 "CTRL + ESC" " " "Hide/Launch Polybar" \
 "CTRL+ Alt + ESC" " " "Reload Polybar" \

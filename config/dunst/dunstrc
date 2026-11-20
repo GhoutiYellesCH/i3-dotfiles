@@ -51,7 +51,7 @@
     frame_width = 0
 
     # Defines color of the frame around the notification window.
-    frame_color = "#B28872"
+    frame_color = "#A75F54"
 
     gap_size = 5
 
@@ -397,24 +397,24 @@
 [urgency_low]
     # IMPORTANT: colors have to be defined in quotation marks.
     # Otherwise the "#" and following would be interpreted as a comment.
-    background = "#f4f3f3"
-    foreground = "#3d3c3c"
+    background = "#0d1b1f"
+    foreground = "#c2c6c7"
     timeout = 10
     # Icon for notifications with low urgency, uncomment to enable
     #default_icon = /path/to/icon
 
 [urgency_normal]
-    background = "#f4f3f380"
-    foreground = "#3d3c3c"
+    background = "#0d1b1f80"
+    foreground = "#c2c6c7"
     timeout = 10
     override_pause_level = 30
     # Icon for notifications with normal urgency, uncomment to enable
     default_icon = $HOME/.config/dunst/icons
 
 [urgency_critical]
-    background = "#85583C"
-    foreground = "#3d3c3c"
-    frame_color = "#85583C"
+    background = "#035767"
+    foreground = "#c2c6c7"
+    frame_color = "#035767"
     timeout = 0
     override_pause_level = 60
     # Icon for notifications with critical urgency, uncomment to enable

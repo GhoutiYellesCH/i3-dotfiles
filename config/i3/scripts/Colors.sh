@@ -1,8 +1,5 @@
 #!/bin/bash
-
-if [ -d "$HOME/.cache/wal" ]; then
-    rm -rf "$HOME/.cache/wal"
-fi
+export PATH="$HOME/.local/bin:$PATH"
 
 wall="$HOME/.config/i3/.cache/current.png"
 mode_file="$HOME/.config/i3/.mode"
@@ -22,15 +19,17 @@ colors_file=~/.cache/wal/colors.json
 colors_conf=~/.config/i3/configs/colors.conf
 
 # Extract colors using jq
-background=$(jq -r '.special.background' "$colors_file")
-foreground=$(jq -r '.special.foreground' "$colors_file")
-cursor=$(jq -r '.special.cursor' "$colors_file")
+if [ -f "$colors_file" ]; then
+    background=$(jq -r '.special.background // empty' "$colors_file")
+    foreground=$(jq -r '.special.foreground // empty' "$colors_file")
+    cursor=$(jq -r '.special.cursor // empty' "$colors_file")
 
-for i in {0..8}; do
-  eval "color$i=\$(jq -r \".colors.color$i\" \"\$colors_file\")"
-done
+    for i in {0..8}; do
+      eval "color$i=\$(jq -r \".colors.color$i // empty\" \"\$colors_file\")"
+    done
 
-cat > "$colors_conf" << EOF
+    if [ -n "$background" ] && [ -n "$color4" ]; then
+        cat > "$colors_conf" << EOF
 # class                 border      backgr.    text        indicator   child_border
 client.focused          $color4     $background $foreground $color4     $color4
 client.focused_inactive $color2     $color0     $foreground $color3     $color3
@@ -40,6 +39,8 @@ client.placeholder      $color6     $color6     $foreground $color6     $color6
 
 client.background       $background
 EOF
+    fi
+fi
 
 
 # ----- Polybar
