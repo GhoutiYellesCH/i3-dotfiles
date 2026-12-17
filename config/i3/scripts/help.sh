@@ -40,7 +40,7 @@ yad --width=$dynamic_width --height=$dynamic_height \
 " = " "SUPER KEY (Windows Key)" "(Mod key)" \
 "" "" "" \
 " + Return" "Terminal" "(Kitty)" \
-" + E" "Open File Manager" "(Thunar)" \
+" + E" "Open File Manager" "(Nautilus)" \
 "" "" "" \
 " + D" "App Launcher" "(Rofi)" \
 " + SHIFT + D" "Emoji Selector" "(Rofi)" \
